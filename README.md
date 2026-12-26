@@ -413,8 +413,7 @@ or deploy the generated artifacts.
 | Directory      | Responsibility                                  |
 | -------------- | ----------------------------------------------- |
 | `input/`       | MandArt definitions and reference images        |
-| `input_small/` | Reduced input collection                        |
-| `input_swift/` | Swift reference calculations                    |
+| `input_small/` | Reduced input collection                        |               |
 | `output/`      | Generated CSV grids and images                  |
 | `public/pkg/`  | WebAssembly and JavaScript deployment artifacts |
 | `target/`      | Cargo compilation artifacts                     |

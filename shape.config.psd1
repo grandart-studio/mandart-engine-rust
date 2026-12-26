@@ -31,7 +31,6 @@ CUSTOM: Adjust entries to reflect project structure.
     CollapsedDirectories = @(
         "input",        # Original MandArt definitions and images
         "input_small",  # Reduced input collection
-        "input_swift",  # Swift reference calculations
         "output",       # Generated calculation results
         "public/pkg"    # WASM deployment artifacts
     )

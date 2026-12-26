@@ -48,14 +48,6 @@ pub fn load_config(config_path: Option<&str>) -> HashMap<String, String> {
             .to_string(),
     );
     config.insert(
-        "check_folder".to_string(),
-        parsed
-            .get("check_folder")
-            .and_then(Value::as_str)
-            .unwrap_or("input_swift")
-            .to_string(),
-    );
-    config.insert(
         "save_grid".to_string(),
         parsed
             .get("save_grid")
