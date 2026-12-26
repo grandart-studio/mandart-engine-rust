@@ -2,7 +2,7 @@
 ============================================================
 shape.config.psd1 (PROJECT-SPECIFIC) - Project Shape
 ============================================================
-Updated: 2026-11-28
+Updated: 2026-12-26
 
 WHAT: Project-specific configuration for shape.ps1.
 
