@@ -29,7 +29,7 @@
 
 [package]
 name = "mandart-engine-rust"
-version = "0.4.0"
+version = "0.5.0"
 license = "Apache-2.0"
 # WHY: This package is not independently distributed through crates.io.
 publish = false
@@ -38,8 +38,8 @@ publish = false
 edition = "2024"
 
 description = "Rust computational engine for generating and coloring mathematical fractal art"
-homepage = "https://denisecase.github.io/mandart-engine-rust/"
-repository = "https://github.com/denisecase/mandart-engine-rust"
+homepage = "https://grandart-studio.github.io/mandart-engine-rust/"
+repository = "https://github.com/grandart-studio/mandart-engine-rust"
 readme = "README.md"
 authors = ["Bruce H. Johnson", "Denise M. Case"]
 
@@ -62,7 +62,7 @@ resolver = "3"
 # === Internal Dependencies ===
 
 # WHY: Allow root integration tests to access the core library.
-mandart-core = { path = "mandart-core", version = "0.4.0" }
+mandart-core = { path = "mandart-core", version = "0.5.0" }
 
 # === Encoding ===
 

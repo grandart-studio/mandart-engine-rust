@@ -20,4 +20,4 @@ conventions of the original Swift application.
 - [Original Swift gesture calculations](https://github.com/BruceRanger/MandArt/blob/main/Sources/MandArt/Views/ContentView%2BGestureCalculations.swift)
 - [Rust implementation](mandart-core/src/get_grid_from_shape_inputs.rs)
 - [Grid representation contract](ARCH.md)
-- [Reference artwork: Bhj1.png](https://github.com/denisecase/MandArt-Discoveries/blob/main/brucehjohnson/Bhj1.png)
+- [Reference artwork: Bhj1.png](https://github.com/grandart-studio/MandArt-Discoveries/blob/main/brucehjohnson/Bhj1.png)

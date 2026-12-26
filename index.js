@@ -3,7 +3,7 @@ const IS_GITHUB_PAGES = window.location.hostname === "denisecase.github.io";
 
 // Define Base Paths
 const LOCAL_BASE_PATH = "./";
-const GITHUB_BASE_PATH = "https://denisecase.github.io/mandart-engine-rust/";
+const GITHUB_BASE_PATH = "https://grandart-studio.github.io/mandart-engine-rust/";
 const BASE_PATH = IS_GITHUB_PAGES ? GITHUB_BASE_PATH : LOCAL_BASE_PATH;
 
 // Define Input and WASM Paths

@@ -25,7 +25,7 @@
 
 [package]
 name = "mandart-wasm"
-version = "0.4.0"
+version = "0.5.0"
 license = "Apache-2.0"
 # WHY: This package is not independently distributed through crates.io.
 publish = false
@@ -34,8 +34,8 @@ publish = false
 edition = "2024"
 
 description = "WebAssembly interface for the MandArt fractal art engine"
-homepage = "https://denisecase.github.io/mandart-engine-rust/"
-repository = "https://github.com/denisecase/mandart-engine-rust"
+homepage = "https://grandart-studio.github.io/mandart-engine-rust/"
+repository = "https://github.com/grandart-studio/mandart-engine-rust"
 readme = "README.md"
 authors = ["Bruce H. Johnson", "Denise M. Case"]
 
@@ -47,7 +47,7 @@ authors = ["Bruce H. Johnson", "Denise M. Case"]
 #      CSV handling, and image generation from the core library.
 # WHY: Use the local crate during workspace development
 #      and the registry crate when distributed through crates.io.
-mandart-core = { path = "../mandart-core", version = "0.4.0" }
+mandart-core = { path = "../mandart-core", version = "0.5.0" }
 
 # === Logging ===
 

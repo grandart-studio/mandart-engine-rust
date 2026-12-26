@@ -6,11 +6,11 @@
     "Denise M. Case"
   ],
   "description": "WebAssembly interface for the MandArt fractal art engine",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/denisecase/mandart-engine-rust"
+    "url": "https://github.com/grandart-studio/mandart-engine-rust"
   },
   "files": [
     "mandart_wasm_bg.wasm",
@@ -18,7 +18,7 @@
     "mandart_wasm.d.ts"
   ],
   "main": "mandart_wasm.js",
-  "homepage": "https://denisecase.github.io/mandart-engine-rust/",
+  "homepage": "https://grandart-studio.github.io/mandart-engine-rust/",
   "types": "mandart_wasm.d.ts",
   "sideEffects": [
     "./snippets/*"

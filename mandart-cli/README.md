@@ -193,7 +193,7 @@ the user's control.
 ## Build from Source
 
 For development instructions, see the
-[MandArt Engine Rust repository](https://github.com/denisecase/mandart-engine-rust).
+[MandArt Engine Rust repository](https://github.com/grandart-studio/mandart-engine-rust).
 
 The repository provides scripts for dependency management,
 workspace verification, native execution, and WebAssembly
@@ -201,17 +201,17 @@ release builds.
 
 ## Documentation
 
-- [Source repository](https://github.com/denisecase/mandart-engine-rust)
-- [Architecture](https://github.com/denisecase/mandart-engine-rust/blob/main/ARCH.md)
-- [Changelog](https://github.com/denisecase/mandart-engine-rust/blob/main/CHANGELOG.md)
+- [Source repository](https://github.com/grandart-studio/mandart-engine-rust)
+- [Architecture](https://github.com/grandart-studio/mandart-engine-rust/blob/main/ARCH.md)
+- [Changelog](https://github.com/grandart-studio/mandart-engine-rust/blob/main/CHANGELOG.md)
 
 ## Related Projects
 
-- [MandArt Core](https://github.com/denisecase/mandart-engine-rust/tree/main/mandart-core)
+- [MandArt Core](https://github.com/grandart-studio/mandart-engine-rust/tree/main/mandart-core)
   - Shared Rust computational library.
-- [MandArt Web](https://github.com/denisecase/mandart-web)
+- [MandArt Web](https://github.com/grandart-studio/mandart-web)
   - Browser-based artistic exploration.
-- [MandArt Discoveries](https://github.com/denisecase/MandArt-Discoveries)
+- [MandArt Discoveries](https://github.com/grandart-studio/MandArt-Discoveries)
   - Collection of discovered MandArt definitions and images.
 
 ## Authors and Attribution
@@ -227,7 +227,7 @@ of the original MandArt computational system.
 
 If you use this software in research, please cite it using
 the metadata provided in
-[CITATION.cff](https://github.com/denisecase/mandart-engine-rust/blob/main/CITATION.cff).
+[CITATION.cff](https://github.com/grandart-studio/mandart-engine-rust/blob/main/CITATION.cff).
 
 ## License
 
@@ -237,9 +237,9 @@ Based on the original MandArt software:
 Copyright 1990-2024 Bruce H. Johnson.
 
 The software is licensed under the
-[Apache License, Version 2.0](https://github.com/denisecase/mandart-engine-rust/blob/main/LICENSE).
+[Apache License, Version 2.0](https://github.com/grandart-studio/mandart-engine-rust/blob/main/LICENSE).
 
-See [NOTICE](https://github.com/denisecase/mandart-engine-rust/blob/main/NOTICE)
+See [NOTICE](https://github.com/grandart-studio/mandart-engine-rust/blob/main/NOTICE)
 for copyright and attribution information.
 
 Original MandArt artwork and artistic picture definitions

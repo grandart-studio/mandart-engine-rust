@@ -35,7 +35,7 @@ set -euo pipefail
 # ============================================================
 
 PACKAGE_NAME="@denisecase/mandart-wasm"
-REPOSITORY_URL="git+https://github.com/denisecase/mandart-engine-rust.git"
+REPOSITORY_URL="git+https://github.com/grandart-studio/mandart-engine-rust.git"
 
 WASM_PACKAGE_DIR="public/pkg"
 REFERENCE_FILE="target/reference-images/numerical-agreement.json"

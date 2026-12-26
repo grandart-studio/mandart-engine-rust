@@ -6,10 +6,10 @@
 [![Node.js](https://img.shields.io/badge/Node.js-LTS-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![wasm-pack](https://img.shields.io/badge/wasm--pack-enabled-654FF0)](https://github.com/wasm-bindgen/wasm-pack)
 
-[![Pre-release Rust](https://github.com/denisecase/mandart-engine-rust/actions/workflows/pre-release-rust.yml/badge.svg)](https://github.com/denisecase/mandart-engine-rust/actions/workflows/pre-release-rust.yml)
-[![Links](https://github.com/denisecase/mandart-engine-rust/actions/workflows/links.yml/badge.svg)](https://github.com/denisecase/mandart-engine-rust/actions/workflows/links.yml)
-[![SBOM](https://github.com/denisecase/mandart-engine-rust/actions/workflows/sbom.yml/badge.svg)](https://github.com/denisecase/mandart-engine-rust/actions/workflows/sbom.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/denisecase/mandart-engine-rust)](https://github.com/denisecase/mandart-engine-rust/releases/latest)
+[![Pre-release Rust](https://github.com/grandart-studio/mandart-engine-rust/actions/workflows/pre-release-rust.yml/badge.svg)](https://github.com/grandart-studio/mandart-engine-rust/actions/workflows/pre-release-rust.yml)
+[![Links](https://github.com/grandart-studio/mandart-engine-rust/actions/workflows/links.yml/badge.svg)](https://github.com/grandart-studio/mandart-engine-rust/actions/workflows/links.yml)
+[![SBOM](https://github.com/grandart-studio/mandart-engine-rust/actions/workflows/sbom.yml/badge.svg)](https://github.com/grandart-studio/mandart-engine-rust/actions/workflows/sbom.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/grandart-studio/mandart-engine-rust)](https://github.com/grandart-studio/mandart-engine-rust/releases/latest)
 
 A Rust computational engine for generating and coloring mathematical
 fractal art, with native command-line and browser-based WebAssembly
@@ -76,11 +76,11 @@ development environment instructions below.
 
 - [MandArt](https://github.com/denisecase/MandArt) - SwiftUI application
   for discovering and creating MandArt.
-- [MandArt Web](https://github.com/denisecase/mandart-web) - Browser-based
+- [MandArt Web](https://github.com/grandart-studio/mandart-web) - Browser-based
   application for creating and recoloring MandArt.
-- [MandArt Discoveries](https://github.com/denisecase/MandArt-Discoveries) -
+- [MandArt Discoveries](https://github.com/grandart-studio/MandArt-Discoveries) -
   Collection of discovered MandArt definitions and images.
-- [MandArt Engine Test Page](https://denisecase.github.io/mandart-engine-rust/) -
+- [MandArt Engine Test Page](https://grandart-studio.github.io/mandart-engine-rust/) -
   Browser-based demonstration of the Rust WASM engine.
 
 ## Architecture
@@ -488,21 +488,21 @@ their presence in the project structure.
 The engine provides a browser-based demonstration for
 testing WebAssembly integration independently of MandArt Web.
 
-See <https://denisecase.github.io/mandart-engine-rust/>.
+See <https://grandart-studio.github.io/mandart-engine-rust/>.
 
 ![MandArt Engine WebAssembly test page](./index.png)
 
 ## Annotations
 
-[.annotations/annotations.md](https://github.com/denisecase/mandart-engine-rust/blob/main/.annotations/annotations.md)
+[.annotations/annotations.md](https://github.com/grandart-studio/mandart-engine-rust/blob/main/.annotations/annotations.md)
 
 ## Changelog
 
-[CHANGELOG.md](https://github.com/denisecase/mandart-engine-rust/blob/main/CHANGELOG.md)
+[CHANGELOG.md](https://github.com/grandart-studio/mandart-engine-rust/blob/main/CHANGELOG.md)
 
 ## Citation
 
-[CITATION.cff](https://github.com/denisecase/mandart-engine-rust/blob/main/CITATION.cff)
+[CITATION.cff](https://github.com/grandart-studio/mandart-engine-rust/blob/main/CITATION.cff)
 
 ## License
 
@@ -519,7 +519,7 @@ Third-party components remain subject to their respective licenses.
 
 ## Releases
 
-- [GitHub Releases](https://github.com/denisecase/mandart-engine-rust/releases)
+- [GitHub Releases](https://github.com/grandart-studio/mandart-engine-rust/releases)
 - [mandart-core on crates.io](https://crates.io/crates/mandart-core)
 - [mandart-cli on crates.io](https://crates.io/crates/mandart-cli)
 - [MandArt WASM on npm](https://www.npmjs.com/package/@denisecase/mandart-wasm)

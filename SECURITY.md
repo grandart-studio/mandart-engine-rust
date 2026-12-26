@@ -10,7 +10,7 @@ Users should keep their installations and dependencies current.
 ## Reporting a Vulnerability
 
 Report suspected security vulnerabilities privately through
-[GitHub Security Advisories](https://github.com/denisecase/mandart-engine-rust/security/advisories).
+[GitHub Security Advisories](https://github.com/grandart-studio/mandart-engine-rust/security/advisories).
 
 Please include:
 
