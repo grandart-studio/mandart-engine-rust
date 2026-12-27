@@ -10,7 +10,9 @@
 # WHY: Use standard package management infrastructure.
 # WHY: Establish reproducible, versioned dependencies.
 #
-# REQ: Trigger ONLY on version tags like v1.2.3.
+# REQ: Automatically publish on version tags like v1.2.3.
+# ALT: Manually recover publication from a successful tagged
+#      workflow run containing a verified distribution.
 # REQ: npm package must be configured for Trusted Publishing (OIDC).
 # REQ: pre-release-rust.yml must validate and build the
 #      WebAssembly distribution.
@@ -43,12 +45,23 @@ on:
     tags:
       - "v*.*.*"
 
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing release tag (e.g. v0.5.0)"
+        required: true
+        type: string
+      source_run_id:
+        description: "Successful workflow run containing dist-npm"
+        required: true
+        type: string
+
 permissions:
   contents: read
   # WHY: Workflow default is read-only; jobs elevate as needed.
 
 concurrency:
-  group: release-rust-npm-${{ github.ref }}
+  group: release-rust-npm-${{ inputs.release_tag || github.ref_name }}
   cancel-in-progress: false
   # WHY: Serialize npm releases per tag and never cancel
   #      a publication in progress.
@@ -60,6 +73,7 @@ jobs:
   # ============================================================
 
   pre-release:
+    if: github.event_name == 'push'
     uses: $/.github/workflows/pre-release-rust.yml
     # WHY: Reuse the same verification process used before release.
 
@@ -172,3 +186,106 @@ jobs:
           if-no-files-found: error
         # WHY: Transfer the exact verified package to the
         #      privileged publication job.
+
+
+  # ============================================================
+  # === PUBLISH: Publish the verified npm distribution. ===
+  # ============================================================
+
+  publish-npm:
+    needs: package-npm
+    if: >-
+      ${{
+        !cancelled() &&
+        (
+          needs.package-npm.result == 'success' ||
+          (
+            github.event_name == 'workflow_dispatch' &&
+            needs.package-npm.result == 'skipped'
+          )
+        )
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+      SOURCE_RUN_ID: ${{ inputs.source_run_id || github.run_id }}
+
+    steps:
+
+      - name: A1) Verify recovery source
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
+          tag_sha="$(gh api \
+            "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" \
+            --jq .sha)"
+
+          gh api \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID" |
+            jq -e \
+              --arg tag "$RELEASE_TAG" \
+              --arg sha "$tag_sha" \
+              '
+                .conclusion == "success" and
+                .event == "push" and
+                .head_branch == $tag and
+                .head_sha == $sha and
+                (.path | split("@")[0]) ==
+                  ".github/workflows/release-rust-npm.yml"
+              '
+
+      - name: A2) Configure Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: A3) Download verified npm distribution
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: dist-npm
+          path: dist-npm
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
+
+      - name: B1) Verify and publish npm distribution
+        shell: bash
+        working-directory: dist-npm
+        run: |
+          set -euo pipefail
+
+          version="${RELEASE_TAG#v}"
+          archive="denisecase-mandart-wasm-$version.tgz"
+
+          npm --version
+
+          sha256sum --check --strict SHA256SUMS.txt
+
+          tar -xOzf "$archive" package/package.json |
+            jq -e \
+              --arg version "$version" \
+              '
+                .name == "@denisecase/mandart-wasm" and
+                .version == $version and
+                .license == "Apache-2.0"
+              '
+
+          npm publish "./$archive" \
+            --access public \
+            --ignore-scripts
